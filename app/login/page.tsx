@@ -56,14 +56,15 @@ async function GoogleLogin({
   const redirectUri = Array.isArray(redirect_uri)
     ? redirect_uri[0]
     : redirect_uri;
+  const effectiveRedirectUri =
+    redirectUri || process.env.DEFAULT_REDIRECT_URI;
 
-  if (!redirectUri) {
+  if (!effectiveRedirectUri) {
     return (
       <>
         <GoogleButton href={null} />
         <p role="alert" className="mt-4 text-sm leading-6 text-muted">
-          Sign in is unavailable: the redirect address (redirect_uri) is
-          missing from this page&apos;s link.
+          Sign in is unavailable: DEFAULT_REDIRECT_URI is not configured.
         </p>
       </>
     );
@@ -73,7 +74,7 @@ async function GoogleLogin({
     /\/+$/,
     "",
   );
-  const href = `${apiBase}/oauth/google/login?redirect_uri=${encodeURIComponent(redirectUri)}`;
+  const href = `${apiBase}/oauth/google/login?redirect_uri=${encodeURIComponent(effectiveRedirectUri)}`;
 
   return <GoogleButton href={href} />;
 }
